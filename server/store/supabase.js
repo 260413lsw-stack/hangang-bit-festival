@@ -235,7 +235,10 @@ function createSupabaseStore({ url, serviceKey, fetch, schema } = {}) {
       party_size,
       preferred_day_id: preferred_day_id || null,
     };
-    const res = await restPost(sc.registrations.table, body, { prefer: "return=representation" });
+    // return=minimal: matches the frontend's insert (publishable-key) shape.
+    // PostgREST responds 201/204 with an empty body on success -> no PII is
+    // echoed back. We do not parse a row, so no id is returned.
+    const res = await restPost(sc.registrations.table, body, { prefer: "return=minimal" });
     if (!res.ok) {
       let parsed = null;
       try { parsed = await res.json(); } catch (_) {}
@@ -252,10 +255,8 @@ function createSupabaseStore({ url, serviceKey, fetch, schema } = {}) {
         res.status
       );
     }
-    let row = null;
-    try { row = await res.json(); } catch (_) {}
-    const inserted = Array.isArray(row) ? row[0] : row;
-    return { id: inserted ? inserted.id : undefined };
+    // 2xx with empty body (201 Created / 204 No Content) -> success.
+    return { ok: true };
   }
 
   return {

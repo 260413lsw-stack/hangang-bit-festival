@@ -152,7 +152,7 @@ function createApp(store, opts) {
         preferred_day_id: pd,
       });
       if (result.duplicate) return res.status(409).json({ error: "already registered" });
-      // Only a non-PII identifier is returned.
+      // Minimal insert returns no row; only a non-PII success flag is echoed.
       return res.json({ ok: true, id: result.id });
     } catch (e) {
       logStorageError("registrations", e);

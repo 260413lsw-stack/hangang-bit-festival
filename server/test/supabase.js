@@ -140,6 +140,8 @@ function startPgMock() {
         return;
       }
       if (table === "registrations") {
+        // Capture the Prefer header to assert return=minimal is requested.
+        server.capturedPrefer = req.headers["prefer"] || null;
         const email = String(body.email || "").toLowerCase();
         if (seenEmails.has(email)) {
           res.statusCode = 409;
@@ -147,9 +149,9 @@ function startPgMock() {
           return;
         }
         seenEmails.add(email);
-        regSeq += 1;
-        res.statusCode = 201;
-        res.end(JSON.stringify([{ id: "reg-" + regSeq, name: body.name, email: body.email }]));
+        // return=minimal -> 204 No Content with empty body (no PII echoed).
+        res.statusCode = 204;
+        res.end("");
         return;
       }
       res.statusCode = 404;
@@ -263,7 +265,7 @@ async function main() {
       assert.equal(status, 404);
     });
 
-    await test("POST /api/registrations (fake PII) → 200 ok + id, no PII echoed", async () => {
+    await test("POST /api/registrations (fake PII) → 200 {ok}, no id, no PII, minimal", async () => {
       const { status, body } = await postJSON(`${BASE}/api/registrations`, {
         name: "가짜사용자",
         email: "fake-user@example.test",
@@ -272,8 +274,13 @@ async function main() {
       });
       assert.equal(status, 200);
       assert.equal(body.ok, true);
-      assert.ok(body.id);
+      assert.ok(body.id === undefined, "minimal insert must not return an id");
       assert.ok(!body.name && !body.email && !body.phone, "PII must not be echoed");
+      assert.equal(
+        pgServer.capturedPrefer,
+        "return=minimal",
+        "must request Prefer: return=minimal"
+      );
     });
 
     await test("POST /api/registrations duplicate email → 409", async () => {
