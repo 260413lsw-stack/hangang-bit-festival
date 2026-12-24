@@ -5,6 +5,28 @@ const SUPABASE_URL = "https://kpqlemjlmncgyskrjkar.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Ko35ma_t4sKEDN0RYXgycA_sehC05Jo";
 const db = createClient ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
+// ===== Express API (optional, configurable) =====
+// Set window.HANGANG_API_BASE (e.g. "http://127.0.0.1:3000") BEFORE this
+// script loads to route all data/click/registration through the Express
+// API instead of Supabase. When set, API errors are surfaced (never hidden
+// as success) and FALLBACK data is NOT used as a silent substitute.
+const API_BASE = (window.HANGANG_API_BASE || "").replace(/\/+$/, "");
+async function fetchJSON(url, opts) {
+  const r = await fetch(url, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const err = new Error((body && body.error) || "HTTP " + r.status);
+    err.status = r.status;
+    err.body = body;
+    throw err;
+  }
+  return body;
+}
+function showLoadError(scope) {
+  const el = document.getElementById("cards");
+  if (el) el.innerHTML = `<p class="card-desc" role="alert">${scope} 데이터를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.</p>`;
+}
+
 // ===== Presentation: SVG illustrations keyed by programs.illustration_key =====
 const illustrations = {
   music: `<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><g fill="#1c69d4"><rect x="92" y="80" width="14" height="42" rx="3"/><rect x="116" y="60" width="14" height="62" rx="3"/><rect x="140" y="40" width="14" height="82" rx="3"/><rect x="164" y="64" width="14" height="58" rx="3"/><rect x="188" y="52" width="14" height="70" rx="3"/><rect x="212" y="84" width="14" height="38" rx="3"/></g><line x1="82" y1="128" x2="236" y2="128" stroke="rgba(28,105,212,0.3)" stroke-width="1.5"/></svg>`,
@@ -96,8 +118,27 @@ function renderPrograms(programs) {
 }
 
 // 카드 클릭을 DB에 기록(익명 INSERT) + 화면 카운트 즉시 반영
-function recordClick(program) {
+async function recordClick(program) {
   if (!program.id) return; // 폴백 데이터(DB id 없음)는 기록하지 않음
+  if (API_BASE) {
+    try {
+      const j = await fetchJSON(`${API_BASE}/api/clicks`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ program_id: program.id }),
+      });
+      const el = document.querySelector(`.card-views[data-program-id="${program.id}"]`);
+      if (el) {
+        const n = Number(j.clicks) || 0;
+        el.dataset.count = n;
+        el.textContent = `조회 ${n.toLocaleString()}`;
+      }
+    } catch (e) {
+      // Surface the error; do not pretend success.
+      console.warn("클릭 로그 실패:", e.message);
+    }
+    return;
+  }
   db.from("program_clicks")
     .insert({ program_id: program.id })
     .then(({ error }) => {
@@ -119,6 +160,16 @@ function recordClick(program) {
 async function loadRegistrationCount() {
   const el = document.getElementById("regCount");
   if (!el) return;
+  if (API_BASE) {
+    try {
+      const s = await fetchJSON(`${API_BASE}/api/stats`);
+      el.textContent = Number(s.registered || 0).toLocaleString();
+    } catch (e) {
+      console.warn("등록자 수 조회 실패:", e.message);
+      el.textContent = "—"; // not success
+    }
+    return;
+  }
   try {
     const { data, error } = await db.from("registration_count").select("registered");
     if (error) throw error;
@@ -131,6 +182,22 @@ async function loadRegistrationCount() {
 
 // 프로그램별 클릭수 조회(뷰) → 카드에 표시
 async function loadClickCounts() {
+  if (API_BASE) {
+    try {
+      const s = await fetchJSON(`${API_BASE}/api/stats`);
+      const map = {};
+      (s.clicks || []).forEach((r) => { map[r.program_id] = Number(r.clicks) || 0; });
+      document.querySelectorAll(".card-views").forEach((el) => {
+        const n = map[el.dataset.programId] || 0;
+        el.dataset.count = n;
+        el.textContent = `조회 ${n.toLocaleString()}`;
+      });
+    } catch (e) {
+      console.warn("클릭수 조회 실패:", e.message);
+      document.querySelectorAll(".card-views").forEach((el) => { el.textContent = "조회 —"; });
+    }
+    return;
+  }
   try {
     const { data, error } = await db
       .from("program_click_counts")
@@ -220,6 +287,28 @@ function populateDaySelect(scheduleDays) {
 // ===== Load from Supabase (with fallback) =====
 async function loadData() {
   let programs, artists, scheduleDays;
+  if (API_BASE) {
+    // Express API path. Errors are surfaced (no FALLBACK-as-success).
+    try {
+      [programs, artists, scheduleDays] = await Promise.all([
+        fetchJSON(`${API_BASE}/api/programs`),
+        fetchJSON(`${API_BASE}/api/artists`),
+        fetchJSON(`${API_BASE}/api/schedule`),
+      ]);
+    } catch (err) {
+      console.error("API 로드 실패:", err.message);
+      showLoadError("프로그램");
+      return;
+    }
+    renderPrograms(programs);
+    loadClickCounts();
+    loadRegistrationCount();
+    renderArtists(artists);
+    renderSchedule(scheduleDays);
+    populateDaySelect(scheduleDays);
+    initReveal();
+    return;
+  }
   try {
     const [p, a, d, i] = await Promise.all([
       db.from("programs").select("*").order("sort_order"),
@@ -380,6 +469,35 @@ registerForm.addEventListener("submit", async (e) => {
   registerMsg.textContent = "등록 중...";
   registerMsg.className = "register-msg loading";
   registerSubmit.disabled = true;
+  if (API_BASE) {
+    // Express API path. Errors are surfaced by status; no silent success.
+    try {
+      const r = await fetch(`${API_BASE}/api/registrations`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.status === 409) {
+        registerMsg.textContent = "이미 등록된 이메일입니다. 다른 이메일을 사용해 주세요.";
+        registerMsg.className = "register-msg error";
+      } else if (!r.ok) {
+        registerMsg.textContent = j.error || "등록 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+        registerMsg.className = "register-msg error";
+      } else {
+        registerMsg.textContent = "사전 등록이 완료되었습니다. 입장 시 우선 안내를 제공합니다.";
+        registerMsg.className = "register-msg success";
+        registerForm.reset();
+        loadRegistrationCount();
+      }
+    } catch (err) {
+      registerMsg.textContent = "등록 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+      registerMsg.className = "register-msg error";
+    } finally {
+      registerSubmit.disabled = false;
+    }
+    return;
+  }
   try {
     const { error } = await db.from("registrations").insert(payload);
     if (error) throw error;

@@ -1,0 +1,21 @@
+# Render Blueprint — secrets-free. Real values for sync:false keys are set
+# in the Render dashboard (Environment). Do NOT put secrets in this file.
+services:
+  - type: web
+    name: hangang-bit-festival-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

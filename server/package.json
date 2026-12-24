@@ -1,0 +1,15 @@
+{
+  "name": "hangang-bit-festival-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node/Express backend for hangang-bit-festival (in-memory mock data for local testing)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run.js",
+    "test:supabase": "node test/supabase.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
