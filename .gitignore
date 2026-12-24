@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# dependencies (project is vanilla; no node_modules expected)
+node_modules/
+
+# env files — never commit secrets
+.env
+.env.*
+
+# Note: the Supabase publishable (anon) key in script.js is public-safe
+# by design and is intentionally committed. Never place a service_role
+# key or any secret in this repository.

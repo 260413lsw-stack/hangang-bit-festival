@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한강빛축제 · 2026</title>
+  <meta name="description" content="2026년 6월, 서울 한강에서 펼쳐지는 음악·예술·미식의 밤. 제12회 한강빛축제.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <nav class="nav">
+      <a href="#home" class="logo">한강빛축제</a>
+      <ul class="menu" id="menu">
+        <li><a href="#home">홈</a></li>
+        <li><a href="#about">축제 소개</a></li>
+        <li><a href="#programs">프로그램</a></li>
+        <li><a href="#schedule">일정</a></li>
+        <li><a href="#location">오시는 길</a></li>
+        <li><a href="#tickets" class="menu-cta">사전 등록</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero — dark night surface -->
+  <section class="hero" id="home">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="countdown-badge" id="countdownBadge" aria-label="축제까지 남은 일수">
+      <span class="countdown-label">축제까지</span>
+      <span class="countdown-day" id="countdownDay">D-3</span>
+    </div>
+    <div class="hero-content">
+      <p class="hero-edition">
+        <span>제12회 한강빛축제</span>
+        <span class="hero-edition-sep" aria-hidden="true"></span>
+        <span>2026.06.15 – 06.18</span>
+      </p>
+      <h1 class="hero-title">빛으로 수놓는<br>한강의 밤</h1>
+      <p class="hero-subtitle">음악, 예술, 미식이 어우러진 4일간의 특별한 여정.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">기간</span>
+          <span class="hero-meta-value">2026.06.15 — 06.18</span>
+        </div>
+        <div class="hero-meta-divider" aria-hidden="true"></div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">장소</span>
+          <span class="hero-meta-value">서울 여의도 한강공원</span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-primary" id="heroBtn">사전 등록하기</button>
+        <a href="#programs" class="btn btn-secondary-on-dark">프로그램 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stats-inner">
+      <div class="stat"><span class="stat-num" data-target="4">0</span><span class="stat-label">일간 축제</span></div>
+      <div class="stat"><span class="stat-num" data-target="80">0</span><span class="stat-suffix">+</span><span class="stat-label">참여 아티스트</span></div>
+      <div class="stat"><span class="stat-num" data-target="50">0</span><span class="stat-suffix">+</span><span class="stat-label">푸드 부스</span></div>
+      <div class="stat"><span class="stat-num" data-target="100">0</span><span class="stat-suffix">k</span><span class="stat-label">관람객</span></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title left">도시 위로 피어나는<br>빛의 축제</h2>
+          <p class="about-lead">2026년 여름, 한강은 빛으로 물듭니다.</p>
+          <p class="about-desc">
+            올해로 12회를 맞이하는 한강빛축제는 음악·미디어 아트·미식이 한데 어우러지는
+            서울 대표 여름 문화 축제입니다. 한강의 자연 위에 쏟아지는 미디어 아트 설치물,
+            국내외 아티스트의 라이브 공연, 그리고 전국 각지의 푸드 부스까지 —
+            4일간 잊지 못할 밤을 선사합니다.
+          </p>
+          <p class="about-desc">
+            누구나 즐길 수 있는 무료 야외 축제로, 가족·친구·연인과 함께
+            여름밤의 추억을 만들어 보세요.
+          </p>
+          <ul class="about-list">
+            <li><span class="check" aria-hidden="true">✓</span> 전 구역 무료 입장</li>
+            <li><span class="check" aria-hidden="true">✓</span> 가족 친화적 프로그램 운영</li>
+            <li><span class="check" aria-hidden="true">✓</span> 친환경 축제 (재사용기구 사용)</li>
+          </ul>
+        </div>
+        <div class="about-visual">
+          <div class="about-illustration">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="한강 밤 풍경 일러스트">
+              <rect width="400" height="300" fill="#181715"/>
+              <!-- stars -->
+              <g fill="#faf9f5">
+                <circle cx="48" cy="36" r="1.4"/><circle cx="112" cy="62" r="1"/><circle cx="172" cy="30" r="1.2"/>
+                <circle cx="236" cy="54" r="1"/><circle cx="300" cy="40" r="1.4"/><circle cx="356" cy="68" r="1"/>
+                <circle cx="84" cy="92" r="1"/><circle cx="268" cy="96" r="1.2"/><circle cx="332" cy="100" r="1"/>
+              </g>
+              <!-- moon -->
+              <circle cx="330" cy="58" r="20" fill="rgba(250,249,245,0.1)"/>
+              <!-- lantern string -->
+              <path d="M20 40 Q 200 78 380 40" stroke="rgba(250,249,245,0.22)" stroke-width="1" fill="none"/>
+              <!-- lanterns -->
+              <g stroke="#faf9f5" stroke-width="1">
+                <line x1="86" y1="50" x2="86" y2="58"/><line x1="156" y1="64" x2="156" y2="72"/>
+                <line x1="232" y1="60" x2="232" y2="68"/><line x1="308" y1="52" x2="308" y2="60"/>
+              </g>
+              <g fill="#1c69d4">
+                <ellipse cx="86" cy="72" rx="11" ry="15"/><ellipse cx="156" cy="88" rx="11" ry="15"/>
+                <ellipse cx="232" cy="84" rx="11" ry="15"/><ellipse cx="308" cy="74" rx="9" ry="13"/>
+              </g>
+              <g fill="rgba(150,190,240,0.5)">
+                <circle cx="86" cy="72" r="3"/><circle cx="156" cy="88" r="3"/><circle cx="232" cy="84" r="3"/><circle cx="308" cy="74" r="2.5"/>
+              </g>
+              <!-- river -->
+              <rect x="0" y="208" width="400" height="92" fill="#1a2e2c"/>
+              <line x1="0" y1="208" x2="400" y2="208" stroke="rgba(93,184,166,0.3)" stroke-width="1"/>
+              <!-- reflections -->
+              <g fill="rgba(28,105,212,0.28)">
+                <rect x="82" y="208" width="8" height="48"/>
+                <rect x="152" y="208" width="8" height="58"/>
+                <rect x="228" y="208" width="8" height="54"/>
+                <rect x="304" y="208" width="8" height="44"/>
+              </g>
+              <!-- water ripples -->
+              <g stroke="rgba(93,184,166,0.22)" stroke-width="1" fill="none">
+                <path d="M0 240 Q 60 236 120 240 T 240 240 T 360 240 T 400 240"/>
+                <path d="M0 270 Q 60 266 120 270 T 240 270 T 360 270 T 400 270"/>
+              </g>
+            </svg>
+          </div>
+          <div class="about-badge">
+            <span class="about-badge-num">12</span>
+            <span class="about-badge-text">회차<br>축제</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">축제 프로그램</h2>
+        <p class="section-sub">세 가지 테마로 만나는 빛나는 축제의 모든 것</p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="schedule" id="schedule">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">4일간의 일정</h2>
+        <p class="section-sub">날짜별 하이라이트 프로그램을 확인하세요</p>
+      </div>
+      <div class="schedule-tabs" id="scheduleTabs"></div>
+      <div class="schedule-content" id="scheduleContent"></div>
+    </div>
+  </section>
+
+  <!-- Lineup — dark night-stage band -->
+  <section class="lineup">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title light">라인업</h2>
+        <p class="section-sub light">화려한 밤을 수놓을 아티스트들</p>
+      </div>
+      <div class="lineup-grid" id="lineup"></div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="location">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">오시는 길</h2>
+      </div>
+      <div class="location-grid">
+        <div class="location-info">
+          <div class="location-card">
+            <h3>축제 장소</h3>
+            <p>서울특별시 영등포구 여의동로 330</p>
+            <p>여의도 한강공원 일대</p>
+          </div>
+          <div class="location-card">
+            <h3>대중교통</h3>
+            <p><strong>지하철</strong> 5호선 여의나루역 2번 출구 도보 10분</p>
+            <p><strong>버스</strong> 여의도한강공원 정류장 하차</p>
+          </div>
+          <div class="location-card">
+            <h3>운영 시간</h3>
+            <p>매일 오후 2시 — 밤 11시</p>
+            <p>메인 공연: 오후 8시 시작</p>
+          </div>
+        </div>
+        <div class="location-map">
+          <iframe class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.910,37.510,126.960,37.545&amp;layer=mapnik&amp;marker=37.5284,126.9331" title="여의도 한강공원 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tickets CTA — coral callout -->
+  <section class="tickets-cta" id="tickets">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-text">
+          <h2 class="cta-title">지금 사전 등록하세요</h2>
+          <p class="cta-desc">입장은 무료, 사전 등록 시 우선 안내. 인원 제한이 있으니 서두르세요.</p>
+          <p class="cta-count">현재 <span id="regCount">—</span>명이 사전 등록했어요</p>
+        </div>
+        <button class="btn btn-cream" id="ctaBtn">사전 등록하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer — dark -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="logo logo-footer">한강빛축제</a>
+          <p class="footer-tagline">제12회 한강빛축제 · 2026</p>
+          <p class="footer-desc">음악, 예술, 미식이 어우러지는<br>서울의 여름 문화 축제</p>
+          <div class="social">
+            <a href="#" aria-label="인스타그램">Instagram</a>
+            <a href="#" aria-label="페이스북">Facebook</a>
+            <a href="#" aria-label="유튜브">YouTube</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>둘러보기</h4>
+          <ul>
+            <li><a href="#about">축제 소개</a></li>
+            <li><a href="#programs">프로그램</a></li>
+            <li><a href="#schedule">일정</a></li>
+            <li><a href="#location">오시는 길</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>고객 지원</h4>
+          <ul>
+            <li><a href="#">자주 묻는 질문</a></li>
+            <li><a href="#">사전 등록 안내</a></li>
+            <li><a href="#">보도자료</a></li>
+            <li><a href="#">개인정보처리방침</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>문의</h4>
+          <ul>
+            <li>서울특별시 영등포구<br>여의동로 330</li>
+            <li class="footer-tel">02-1234-5678</li>
+            <li>info@festival.kr</li>
+            <li>평일 10:00 — 18:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 한강빛축제 조직위원회.</p>
+        <p class="footer-credit">여의도 한강공원에서, 빛으로.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Finale highlight ribbon — fixed to viewport (stays put on scroll) -->
+  <div class="fri-ribbon" aria-label="6월 18일 폐막 피날레">6.18</div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      <div class="modal-icon" aria-hidden="true"></div>
+      <h3 class="modal-title" id="modalTitle">사전 등록 안내</h3>
+      <p class="modal-desc" id="modalDesc">입장은 무료입니다. 사전 등록은 2026년 3월 1일부터 공식 홈페이지를 통해 가능합니다.</p>
+
+      <form class="register-form" id="registerForm" hidden>
+        <label class="field">
+          <span>이름</span>
+          <input type="text" name="name" required autocomplete="name" placeholder="홍길동">
+        </label>
+        <label class="field">
+          <span>이메일</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="field">
+          <span>전화번호(선택)</span>
+          <input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>참여 인원</span>
+            <input type="number" name="party_size" min="1" max="10" value="1" required>
+          </label>
+          <label class="field">
+            <span>참석일(선택)</span>
+            <select name="preferred_day_id" id="preferredDay">
+              <option value="">선택 안 함</option>
+            </select>
+          </label>
+        </div>
+        <p class="register-msg" id="registerMsg" role="status" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary modal-btn" id="registerSubmit">사전 등록하기</button>
+      </form>
+
+      <button class="btn btn-primary modal-btn" id="modalConfirm">확인</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
